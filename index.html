@@ -18,6 +18,7 @@ body{
 .header{text-align:center;margin-bottom:35px}
 h1{font-size:34px;font-weight:600;margin-bottom:6px}
 .header p{font-size:18px;margin:6px 0 10px;font-weight:400}
+
 .progress-container{
   width:60%;
   margin:10px auto;
@@ -31,6 +32,7 @@ h1{font-size:34px;font-weight:600;margin-bottom:6px}
   width:0%;
   border-radius:999px
 }
+
 .menu{
   margin-top:15px;
   display:flex;
@@ -49,18 +51,22 @@ h1{font-size:34px;font-weight:600;margin-bottom:6px}
   background:#e6e6e6;
   color:#555
 }
+
 .grid{
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:32px
 }
+
 .card{
   background:#faf4ff;
   border:2px solid #d9b8ff;
   border-radius:24px;
   padding:18px
 }
+
 .card.sem-10{grid-column:2/3}
+
 .sem-title{
   background:#8238FF;
   color:white;
@@ -70,12 +76,14 @@ h1{font-size:34px;font-weight:600;margin-bottom:6px}
   font-size:20px;
   font-weight:600
 }
+
 .info-line{
   text-align:center;
   margin:14px 0;
   font-size:16px;
   font-weight:600
 }
+
 .subject{
   background:#f1e6ff;
   padding:12px;
@@ -85,11 +93,13 @@ h1{font-size:34px;font-weight:600;margin-bottom:6px}
   user-select:none;
   font-size:16px
 }
+
 .subject.checked{
   background:#dcc3ff;
   text-decoration:line-through;
   color:#6f4aa8
 }
+
 .subject.dragging{opacity:.4}
 </style>
 </head>
@@ -124,6 +134,7 @@ const baseSemesters = [
     { name: 'Escritura Universitaria I', credits: 2, done: false },
     { name: 'CBU 1 – Colombia país de desigualdades', credits: 2, done: false }
   ]},
+
   { name: '2° semestre', subjects: [
     { name: 'Hermenéutica Jurídica', credits: 3, done: false },
     { name: 'Derecho Romano', credits: 3, done: false },
@@ -133,6 +144,7 @@ const baseSemesters = [
     { name: 'CBU 2 – Teatro, juventud y rebelión', credits: 2, done: false },
     { name: 'CBU 3 – Colombia, espacio y tiempo', credits: 2, done: false }
   ]},
+
   { name: '3° semestre', subjects: [
     { name: 'Juez e Interpretación Constitucional', credits: 3, done: false },
     { name: 'Obligaciones I', credits: 5, done: false },
@@ -141,6 +153,7 @@ const baseSemesters = [
     { name: 'CBU 4 – Cantos de boga', credits: 2, done: false },
     { name: 'Curso Libre Elección 1', credits: 3, done: false }
   ]},
+
   { name: '4° semestre', subjects: [
     { name: 'Teoría Jurídica', credits: 5, done: false },
     { name: 'Obligaciones II', credits: 5, done: false },
@@ -148,6 +161,7 @@ const baseSemesters = [
     { name: 'Derecho Internacional', credits: 3, done: false },
     { name: 'CBU 5 – Quijote, dilemas universales', credits: 2, done: false }
   ]},
+
   { name: '5° semestre', subjects: [
     { name: 'Procedimientos', credits: 4, done: false },
     { name: 'Relaciones Laborales', credits: 3, done: false },
@@ -156,6 +170,7 @@ const baseSemesters = [
     { name: 'Derecho Público Administrativo', credits: 3, done: false },
     { name: 'CBU 6 – Mentalidad de Crecimiento', credits: 2, done: false }
   ]},
+
   { name: '6° semestre', subjects: [
     { name: 'Protección Laboral', credits: 3, done: false },
     { name: 'Pruebas', credits: 3, done: false },
@@ -164,6 +179,7 @@ const baseSemesters = [
     { name: 'Argumentación Procesos Civiles', credits: 3, done: false },
     { name: 'Materia Facultativa 1', credits: 3, done: false }
   ]},
+
   { name: '7° semestre', subjects: [
     { name: 'Relaciones Familiares', credits: 4, done: false },
     { name: 'Sociedades', credits: 3, done: false },
@@ -173,6 +189,7 @@ const baseSemesters = [
     { name: 'CBU 7 – Historia del Sexo', credits: 2, done: false },
     { name: 'Materia Facultativa 2', credits: 3, done: false }
   ]},
+
   { name: '8° semestre', subjects: [
     { name: 'Acciones Públicas', credits: 3, done: false },
     { name: 'Títulos Valores', credits: 3, done: false },
@@ -182,6 +199,7 @@ const baseSemesters = [
     { name: 'Materia Facultativa 3', credits: 3, done: false },
     { name: 'Curso Libre Elección 2', credits: 3, done: false }
   ]},
+
   { name: '9° semestre', subjects: [
     { name: 'Opciones de Grado', credits: 6, done: false },
     { name: 'Consultorio Jurídico I', credits: 4, done: false },
@@ -189,85 +207,97 @@ const baseSemesters = [
     { name: 'Materia Facultativa 5', credits: 3, done: false },
     { name: 'Curso Libre Elección 3', credits: 3, done: false }
   ]},
+
   { name: '10° semestre', subjects: [
     { name: 'Consultorio Jurídico II', credits: 4, done: false },
     { name: 'Materia Facultativa 6', credits: 3, done: false },
-    { name: 'Curso Libre Elección 4', credits: 3, done: false }
+    { name: 'CLE 4 0,1', credits: 1, done: false },
+    { name: 'CLE 4 0,2', credits: 1, done: false },
+    { name: 'CLE 4 0,3', credits: 1, done: false }
   ]}
 ];
 
 let semesters = JSON.parse(JSON.stringify(baseSemesters));
 let dragData = null;
 
-function save() {
+function save(){
   localStorage.setItem('malla', JSON.stringify(semesters));
 }
 
-function resetProgress() {
-  semesters.forEach(sem => sem.subjects.forEach(sub => sub.done = false));
+function resetProgress(){
+  semesters.forEach(sem=>sem.subjects.forEach(sub=>sub.done=false));
   save();
   render();
 }
 
-function formatAll() {
+function formatAll(){
   semesters = JSON.parse(JSON.stringify(baseSemesters));
   save();
   render();
 }
 
-function render() {
+function render(){
   const grid = document.getElementById('grid');
-  grid.innerHTML = '';
-  let approvedTotal = 0;
+  grid.innerHTML='';
+  let approvedTotal=0;
 
-  semesters.forEach((sem, si) => {
-    const card = document.createElement('div');
-    card.className = 'card' + (sem.name.startsWith('10') ? ' sem-10' : '');
+  semesters.forEach((sem,si)=>{
+    const card=document.createElement('div');
+    card.className='card'+(sem.name.startsWith('10')?' sem-10':'');
 
-    const approved = sem.subjects.filter(s => s.done).reduce((a, b) => a + b.credits, 0);
-    const total = sem.subjects.reduce((a, b) => a + b.credits, 0);
-    approvedTotal += approved;
+    const approved=sem.subjects.filter(s=>s.done)
+      .reduce((a,b)=>a+b.credits,0);
 
-    card.innerHTML = `<div class="sem-title">${sem.name}</div><div class="info-line">${approved} / ${total}</div>`;
+    const total=sem.subjects
+      .reduce((a,b)=>a+b.credits,0);
 
-    const list = document.createElement('div');
+    approvedTotal+=approved;
 
-    list.ondragover = e => {
+    card.innerHTML=
+      `<div class="sem-title">${sem.name}</div>
+       <div class="info-line">${approved} / ${total}</div>`;
+
+    const list=document.createElement('div');
+
+    list.ondragover=e=>{
       e.preventDefault();
-      const after = [...list.children].find(el => {
-        const box = el.getBoundingClientRect();
-        return e.clientY < box.top + box.height / 2;
+      const after=[...list.children].find(el=>{
+        const box=el.getBoundingClientRect();
+        return e.clientY<box.top+box.height/2;
       });
-      if (after) list.insertBefore(dragData.el, after);
+      if(after) list.insertBefore(dragData.el,after);
       else list.appendChild(dragData.el);
     };
 
-    list.ondrop = () => {
-      const moved = semesters[dragData.fromSem].subjects.splice(dragData.fromIdx, 1)[0];
-      const newIdx = [...list.children].indexOf(dragData.el);
-      sem.subjects.splice(newIdx, 0, moved);
+    list.ondrop=()=>{
+      const moved=semesters[dragData.fromSem]
+        .subjects.splice(dragData.fromIdx,1)[0];
+
+      const newIdx=[...list.children].indexOf(dragData.el);
+      sem.subjects.splice(newIdx,0,moved);
+
       save();
       render();
     };
 
-    sem.subjects.forEach((sub, ci) => {
-      const div = document.createElement('div');
-      div.className = 'subject' + (sub.done ? ' checked' : '');
-      div.textContent = `${sub.name} (${sub.credits})`;
-      div.draggable = true;
+    sem.subjects.forEach((sub,ci)=>{
+      const div=document.createElement('div');
+      div.className='subject'+(sub.done?' checked':'');
+      div.textContent=`${sub.name} (${sub.credits})`;
+      div.draggable=true;
 
-      div.onclick = () => {
-        sub.done = !sub.done;
+      div.onclick=()=>{
+        sub.done=!sub.done;
         save();
         render();
       };
 
-      div.ondragstart = () => {
-        dragData = { el: div, fromSem: si, fromIdx: ci };
+      div.ondragstart=()=>{
+        dragData={el:div,fromSem:si,fromIdx:ci};
         div.classList.add('dragging');
       };
 
-      div.ondragend = () => div.classList.remove('dragging');
+      div.ondragend=()=>div.classList.remove('dragging');
 
       list.appendChild(div);
     });
@@ -276,8 +306,9 @@ function render() {
     grid.appendChild(card);
   });
 
-  document.getElementById('approvedCredits').textContent = approvedTotal;
-  document.getElementById('progress').style.width = (approvedTotal / TOTAL * 100) + '%';
+  document.getElementById('approvedCredits').textContent=approvedTotal;
+  document.getElementById('progress').style.width=
+    (approvedTotal/TOTAL*100)+'%';
 }
 
 render();
