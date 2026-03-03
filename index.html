@@ -126,95 +126,99 @@ h1{font-size:34px;font-weight:600;margin-bottom:6px}
 const TOTAL = 183;
 
 const baseSemesters = [
-  { name: '1° semestre', subjects: [
-    { name: 'Lógica y Retórica', credits: 3, done: false },
-    { name: 'Teoría General del Estado', credits: 3, done: false },
-    { name: 'Introducción al Derecho', credits: 4, done: false },
-    { name: 'Matemáticas', credits: 3, done: false },
-    { name: 'Escritura Universitaria I', credits: 2, done: false },
-    { name: 'CBU 1 – Colombia país de desigualdades', credits: 2, done: false }
-  ]},
 
-  { name: '2° semestre', subjects: [
-    { name: 'Hermenéutica Jurídica', credits: 3, done: false },
-    { name: 'Derecho Romano', credits: 3, done: false },
-    { name: 'Sociología Jurídica', credits: 3, done: false },
-    { name: 'Historia de las Instituciones Jurídicas', credits: 3, done: false },
-    { name: 'Escritura Universitaria II', credits: 2, done: false },
-    { name: 'CBU 2 – Teatro, juventud y rebelión', credits: 2, done: false },
-    { name: 'CBU 3 – Colombia, espacio y tiempo', credits: 2, done: false }
-  ]},
+{ name: '1° semestre', subjects: [
+  { name: 'Lógica y Retórica', credits: 3, done: false },
+  { name: 'Teoría General del Estado', credits: 3, done: false },
+  { name: 'Introducción al Derecho', credits: 4, done: false },
+  { name: 'Matemáticas', credits: 3, done: false },
+  { name: 'Escritura Universitaria I', credits: 2, done: false },
+  { name: 'CBU 1 – Colombia país de desigualdades', credits: 2, done: false }
+]},
 
-  { name: '3° semestre', subjects: [
-    { name: 'Juez e Interpretación Constitucional', credits: 3, done: false },
-    { name: 'Obligaciones I', credits: 5, done: false },
-    { name: 'Derecho Constitucional', credits: 5, done: false },
-    { name: 'Propiedad y Derechos Reales', credits: 3, done: false },
-    { name: 'CBU 4 – Cantos de boga', credits: 2, done: false },
-    { name: 'Curso Libre Elección 1', credits: 3, done: false }
-  ]},
+{ name: '2° semestre', subjects: [
+  { name: 'Hermenéutica Jurídica', credits: 3, done: false },
+  { name: 'Derecho Romano', credits: 3, done: false },
+  { name: 'Sociología Jurídica', credits: 3, done: false },
+  { name: 'Historia de las Instituciones Jurídicas', credits: 3, done: false },
+  { name: 'Escritura Universitaria II', credits: 2, done: false },
+  { name: 'CBU 2 – Teatro, juventud y rebelión', credits: 2, done: false },
+  { name: 'CBU 3 – Colombia, espacio y tiempo', credits: 2, done: false }
+]},
 
-  { name: '4° semestre', subjects: [
-    { name: 'Teoría Jurídica', credits: 5, done: false },
-    { name: 'Obligaciones II', credits: 5, done: false },
-    { name: 'Legislación y Políticas Públicas', credits: 3, done: false },
-    { name: 'Derecho Internacional', credits: 3, done: false },
-    { name: 'CBU 5 – Quijote, dilemas universales', credits: 2, done: false }
-  ]},
+{ name: '3° semestre', subjects: [
+  { name: 'Juez e Interpretación Constitucional', credits: 3, done: false },
+  { name: 'Obligaciones I', credits: 5, done: false },
+  { name: 'Derecho Constitucional', credits: 5, done: false },
+  { name: 'Propiedad y Derechos Reales', credits: 3, done: false },
+  { name: 'CBU 4 – Cantos de boga', credits: 2, done: false },
+  { name: 'Curso Libre Elección 1', credits: 3, done: false }
+]},
 
-  { name: '5° semestre', subjects: [
-    { name: 'Procedimientos', credits: 4, done: false },
-    { name: 'Relaciones Laborales', credits: 3, done: false },
-    { name: 'Derecho Comercial', credits: 3, done: false },
-    { name: 'Derecho Penal', credits: 3, done: false },
-    { name: 'Derecho Público Administrativo', credits: 3, done: false },
-    { name: 'CBU 6 – Mentalidad de Crecimiento', credits: 2, done: false }
-  ]},
+{ name: '4° semestre', subjects: [
+  { name: 'Teoría Jurídica', credits: 5, done: false },
+  { name: 'Obligaciones II', credits: 5, done: false },
+  { name: 'Legislación y Políticas Públicas', credits: 3, done: false },
+  { name: 'Derecho Internacional', credits: 3, done: false },
+  { name: 'CBU 5 – Quijote, dilemas universales', credits: 2, done: false }
+]},
 
-  { name: '6° semestre', subjects: [
-    { name: 'Protección Laboral', credits: 3, done: false },
-    { name: 'Pruebas', credits: 3, done: false },
-    { name: 'Contratos', credits: 5, done: false },
-    { name: 'Penal Especial', credits: 3, done: false },
-    { name: 'Argumentación Procesos Civiles', credits: 3, done: false },
-    { name: 'Materia Facultativa 1', credits: 3, done: false }
-  ]},
+{ name: '5° semestre', subjects: [
+  { name: 'Procedimientos', credits: 4, done: false },
+  { name: 'Relaciones Laborales', credits: 3, done: false },
+  { name: 'Derecho Comercial', credits: 3, done: false },
+  { name: 'Derecho Penal', credits: 3, done: false },
+  { name: 'Derecho Público Administrativo', credits: 3, done: false },
+  { name: 'CBU 6 – Mentalidad de Crecimiento', credits: 2, done: false }
+]},
 
-  { name: '7° semestre', subjects: [
-    { name: 'Relaciones Familiares', credits: 4, done: false },
-    { name: 'Sociedades', credits: 3, done: false },
-    { name: 'Contratos Estatales', credits: 3, done: false },
-    { name: 'Proceso Ejecutivo y Declarativo', credits: 3, done: false },
-    { name: 'Argumentación Procesos Penales', credits: 3, done: false },
-    { name: 'CBU 7 – Historia del Sexo', credits: 2, done: false },
-    { name: 'Materia Facultativa 2', credits: 3, done: false }
-  ]},
+{ name: '6° semestre', subjects: [
+  { name: 'Protección Laboral', credits: 3, done: false },
+  { name: 'Pruebas', credits: 3, done: false },
+  { name: 'Contratos', credits: 5, done: false },
+  { name: 'Penal Especial', credits: 3, done: false },
+  { name: 'Argumentación Procesos Civiles', credits: 3, done: false },
+  { name: 'Materia Facultativa 1', credits: 3, done: false }
+]},
 
-  { name: '8° semestre', subjects: [
-    { name: 'Acciones Públicas', credits: 3, done: false },
-    { name: 'Títulos Valores', credits: 3, done: false },
-    { name: 'Derecho Comparado', credits: 3, done: false },
-    { name: 'Ética Profesional', credits: 3, done: false },
-    { name: 'Derecho Internacional Privado', credits: 3, done: false },
-    { name: 'Materia Facultativa 3', credits: 3, done: false },
-    { name: 'Curso Libre Elección 2', credits: 3, done: false }
-  ]},
+{ name: '7° semestre', subjects: [
+  { name: 'Relaciones Familiares', credits: 4, done: false },
+  { name: 'Sociedades', credits: 3, done: false },
+  { name: 'Contratos Estatales', credits: 3, done: false },
+  { name: 'Proceso Ejecutivo y Declarativo', credits: 3, done: false },
+  { name: 'Argumentación Procesos Penales', credits: 3, done: false },
+  { name: 'CBU 7 – Historia del Sexo', credits: 2, done: false },
+  { name: 'Materia Facultativa 2', credits: 3, done: false }
+]},
 
-  { name: '9° semestre', subjects: [
-    { name: 'Opciones de Grado', credits: 6, done: false },
-    { name: 'Consultorio Jurídico I', credits: 4, done: false },
-    { name: 'Materia Facultativa 4', credits: 3, done: false },
-    { name: 'Materia Facultativa 5', credits: 3, done: false },
-    { name: 'Curso Libre Elección 3', credits: 3, done: false }
-  ]},
+{ name: '8° semestre', subjects: [
+  { name: 'Acciones Públicas', credits: 3, done: false },
+  { name: 'Títulos Valores', credits: 3, done: false },
+  { name: 'Derecho Comparado', credits: 3, done: false },
+  { name: 'Ética Profesional', credits: 3, done: false },
+  { name: 'Derecho Internacional Privado', credits: 3, done: false },
+  { name: 'Materia Facultativa 3', credits: 3, done: false },
+  { name: 'Curso Libre Elección 2', credits: 3, done: false }
+]},
 
-  { name: '10° semestre', subjects: [
-    { name: 'Consultorio Jurídico II', credits: 4, done: false },
-    { name: 'Materia Facultativa 6', credits: 3, done: false },
-    { name: 'CLE 4 0,1', credits: 1, done: false },
-    { name: 'CLE 4 0,2', credits: 1, done: false },
-    { name: 'CLE 4 0,3', credits: 1, done: false }
-  ]}
+{ name: '9° semestre', subjects: [
+  { name: 'Opciones de Grado', credits: 6, done: false },
+  { name: 'Consultorio Jurídico I', credits: 4, done: false },
+  { name: 'Materia Facultativa 4', credits: 3, done: false },
+  { name: 'Materia Facultativa 5', credits: 3, done: false },
+  { name: 'CLE 3 0,1', credits: 1, done: false },
+  { name: 'CLE 3 0,2', credits: 1, done: false },
+  { name: 'CLE 3 0,3', credits: 1, done: false }
+]},
+
+{ name: '10° semestre', subjects: [
+  { name: 'Consultorio Jurídico II', credits: 4, done: false },
+  { name: 'Materia Facultativa 6', credits: 3, done: false },
+  { name: 'CLE 4 0,1', credits: 1, done: false },
+  { name: 'CLE 4 0,2', credits: 1, done: false },
+  { name: 'CLE 4 0,3', credits: 1, done: false }
+]}
+
 ];
 
 let semesters = JSON.parse(JSON.stringify(baseSemesters));
