@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -8,6 +9,7 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
   font-family:'Poppins',sans-serif;
   font-size:16px;
@@ -15,9 +17,16 @@ body{
   padding:30px;
   margin:0
 }
+
 .header{text-align:center;margin-bottom:35px}
+
 h1{font-size:34px;font-weight:600;margin-bottom:6px}
-.header p{font-size:18px;margin:6px 0 10px;font-weight:400}
+
+.header p{
+  font-size:18px;
+  margin:6px 0 10px;
+  font-weight:400
+}
 
 .progress-container{
   width:60%;
@@ -26,6 +35,7 @@ h1{font-size:34px;font-weight:600;margin-bottom:6px}
   background:#e5d3ff;
   border-radius:999px
 }
+
 .progress-bar{
   height:100%;
   background:#8238FF;
@@ -39,6 +49,7 @@ h1{font-size:34px;font-weight:600;margin-bottom:6px}
   gap:12px;
   justify-content:center
 }
+
 .menu button{
   padding:9px 20px;
   border:none;
@@ -47,6 +58,7 @@ h1{font-size:34px;font-weight:600;margin-bottom:6px}
   cursor:pointer;
   font-size:15px
 }
+
 .menu .btn-gray{
   background:#e6e6e6;
   color:#555
@@ -101,6 +113,19 @@ h1{font-size:34px;font-weight:600;margin-bottom:6px}
 }
 
 .subject.dragging{opacity:.4}
+
+@media(max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .card.sem-10{grid-column:auto}
+}
+
+@media(max-width:600px){
+  body{padding:15px}
+  .grid{grid-template-columns:1fr;gap:20px}
+  .card.sem-10{grid-column:auto}
+  .progress-container{width:90%}
+  h1{font-size:26px}
+}
 </style>
 </head>
 
@@ -108,7 +133,7 @@ h1{font-size:34px;font-weight:600;margin-bottom:6px}
 
 <div class="header">
   <h1>Plan de estudios – Derecho</h1>
-  <p>Créditos aprobados: <span id="approvedCredits">0</span> / 183</p>
+  <p>Créditos aprobados: <span id="approvedCredits">0</span> / 180</p>
 
   <div class="progress-container">
     <div id="progress" class="progress-bar"></div>
@@ -123,139 +148,213 @@ h1{font-size:34px;font-weight:600;margin-bottom:6px}
 <div id="grid" class="grid"></div>
 
 <script>
-const TOTAL = 183;
+const TOTAL = 180;
+const STORAGE_KEY = 'malla_derecho_v2';
+
+// Función para crear materias
+function subject(key, name, credits, countInSemester = true){
+  return {
+    key,
+    name,
+    credits,
+    done:false,
+    countInSemester
+  };
+}
 
 const baseSemesters = [
 
-{ name: '1° semestre', subjects: [
-  { name: 'Lógica y Retórica', credits: 3, done: false },
-  { name: 'Teoría General del Estado', credits: 3, done: false },
-  { name: 'Introducción al Derecho', credits: 4, done: false },
-  { name: 'Matemáticas', credits: 3, done: false },
-  { name: 'Escritura Universitaria I', credits: 2, done: false },
-  { name: 'CBU 1 – Colombia país de desigualdades', credits: 2, done: false }
-]},
+{
+  name:'1° semestre',
+  subjects:[
+    subject('logica','Lógica y Retórica',3),
+    subject('estado','Teoría General del Estado',3),
+    subject('introduccion','Introducción al Derecho',4),
+    subject('escritura1','Escritura Universitaria 1',2),
+    subject('matematicas','Matemáticas',3),
+    subject('cbu1','CBU',2)
+  ]
+},
 
-{ name: '2° semestre', subjects: [
-  { name: 'Hermenéutica Jurídica', credits: 3, done: false },
-  { name: 'Derecho Romano', credits: 3, done: false },
-  { name: 'Sociología Jurídica', credits: 3, done: false },
-  { name: 'Historia de las Instituciones Jurídicas', credits: 3, done: false },
-  { name: 'Escritura Universitaria II', credits: 2, done: false },
-  { name: 'CBU 2 – Teatro, juventud y rebelión', credits: 2, done: false },
-  { name: 'CBU 3 – Colombia, espacio y tiempo', credits: 2, done: false }
-]},
+{
+  name:'2° semestre',
+  subjects:[
+    subject('hermeneutica','Hermenéutica Jurídica',3),
+    subject('romano','Derecho Romano',3),
+    subject('sociologia','Sociología Jurídica',3),
+    subject('historia','Historia Instituciones Jurídicas',3),
+    subject('escritura2','Escritura Universitaria 2',2),
+    subject('cbu2','CBU',2),
+    subject('cbu3','CBU',2)
+  ]
+},
 
-{ name: '3° semestre', subjects: [
-  { name: 'Juez e Interpretación Constitucional', credits: 3, done: false },
-  { name: 'Obligaciones I', credits: 5, done: false },
-  { name: 'Derecho Constitucional', credits: 5, done: false },
-  { name: 'Propiedad y Derechos Reales', credits: 3, done: false },
-  { name: 'CBU 4 – Cantos de boga', credits: 2, done: false },
-  { name: 'Curso Libre Elección 1', credits: 3, done: false }
-]},
+{
+  name:'3° semestre',
+  subjects:[
+    subject('juez','Juez e Interp. Const.',3),
+    subject('constitucional','Derecho Constitucional',5),
+    subject('obligaciones1','Obligaciones 1',5),
+    subject('propiedad','Propiedad y Derechos Reales',3),
+    subject('examenCiclo','Examen de Ciclo I',0),
+    subject('cbu4','CBU',2)
+  ]
+},
 
-{ name: '4° semestre', subjects: [
-  { name: 'Teoría Jurídica', credits: 5, done: false },
-  { name: 'Obligaciones II', credits: 5, done: false },
-  { name: 'Legislación y Políticas Públicas', credits: 3, done: false },
-  { name: 'Derecho Internacional', credits: 3, done: false },
-  { name: 'CBU 5 – Quijote, dilemas universales', credits: 2, done: false }
-]},
+{
+  name:'4° semestre',
+  subjects:[
+    subject('obligaciones2','Obligaciones 2',5),
+    subject('teoria','Teoría Jurídica',5),
+    subject('legislacion','Legislación y Pol. Públ.',3),
+    subject('internacional','Derecho Internacional',3),
+    subject('cbu5','CBU',2)
+  ]
+},
 
-{ name: '5° semestre', subjects: [
-  { name: 'Procedimientos', credits: 4, done: false },
-  { name: 'Relaciones Laborales', credits: 3, done: false },
-  { name: 'Derecho Comercial', credits: 3, done: false },
-  { name: 'Derecho Penal', credits: 3, done: false },
-  { name: 'Derecho Público Administrativo', credits: 3, done: false },
-  { name: 'CBU 6 – Mentalidad de Crecimiento', credits: 2, done: false }
-]},
+{
+  name:'5° semestre',
+  subjects:[
+    subject('laborales','Relaciones Laborales',3),
+    subject('lecturaIngles','Requisito de Lectura en Inglés',0),
+    subject('procedimientos','Procedimientos',4),
+    subject('comercial','Derecho Comercial',3),
+    subject('publico','Derecho Público Admin.',3),
+    subject('penal','Derecho Penal',3),
+    subject('cbu6','CBU',2)
+  ]
+},
 
-{ name: '6° semestre', subjects: [
-  { name: 'Protección Laboral', credits: 3, done: false },
-  { name: 'Pruebas', credits: 3, done: false },
-  { name: 'Contratos', credits: 5, done: false },
-  { name: 'Penal Especial', credits: 3, done: false },
-  { name: 'Argumentación Procesos Civiles', credits: 3, done: false },
-  { name: 'Materia Facultativa 1', credits: 3, done: false }
-]},
+{
+  name:'6° semestre',
+  subjects:[
+    subject('proteccion','Protección Laboral',3),
+    subject('pruebas','Pruebas',3),
+    subject('contratos','Contratos',5),
+    subject('penalEspecial','Penal Especial',3),
+    subject('argumentacionCivil','Arg. en Procesos Civiles',3)
+  ]
+},
 
-{ name: '7° semestre', subjects: [
-  { name: 'Relaciones Familiares', credits: 4, done: false },
-  { name: 'Sociedades', credits: 3, done: false },
-  { name: 'Contratos Estatales', credits: 3, done: false },
-  { name: 'Proceso Ejecutivo y Declarativo', credits: 3, done: false },
-  { name: 'Argumentación Procesos Penales', credits: 3, done: false },
-  { name: 'CBU 7 – Historia del Sexo', credits: 2, done: false },
-  { name: 'Materia Facultativa 2', credits: 3, done: false }
-]},
+{
+  name:'7° semestre',
+  subjects:[
+    subject('familia','Relaciones Familiares',4),
+    subject('sociedades','Sociedades',3),
+    subject('procesoIII','Proc. Ejec. y Declar. (Proce III)',3),
+    subject('estatales','Contratos Estatales',3),
+    subject('argumentacionPenal','Arg. Procesos Penales',3),
+    subject('cbu7','CBU',2)
+  ]
+},
 
-{ name: '8° semestre', subjects: [
-  { name: 'Acciones Públicas', credits: 3, done: false },
-  { name: 'Títulos Valores', credits: 3, done: false },
-  { name: 'Derecho Comparado', credits: 3, done: false },
-  { name: 'Ética Profesional', credits: 3, done: false },
-  { name: 'Derecho Internacional Privado', credits: 3, done: false },
-  { name: 'Materia Facultativa 3', credits: 3, done: false },
-  { name: 'Curso Libre Elección 2', credits: 3, done: false }
-]},
+{
+  name:'8° semestre',
+  subjects:[
+    subject('acciones','Acciones Públicas (Admon. III)',3),
+    subject('internacional2','Derecho Internacional II',3),
+    subject('titulos','Títulos Valores',3),
+    subject('etica','Ética Profesional',3),
+    subject('comparado','Derecho Comparado',3),
+    subject('facultativa1','Materia Facultativa 1',3)
+  ]
+},
 
-{ name: '9° semestre', subjects: [
-  { name: 'Opciones de Grado', credits: 6, done: false },
-  { name: 'Consultorio Jurídico I', credits: 4, done: false },
-  { name: 'Materia Facultativa 4', credits: 3, done: false },
-  { name: 'Materia Facultativa 5', credits: 3, done: false },
-  { name: 'CLE 3 0,1', credits: 1, done: false },
-  { name: 'CLE 3 0,2', credits: 1, done: false },
-  { name: 'CLE 3 0,3', credits: 1, done: false }
-]},
+{
+  name:'9° semestre',
+  subjects:[
+    subject('opcionesGrado','Opciones de Grado',3),
+    subject('consultorio1','Consultorio Jurídico 1',4),
+    subject('segundaLengua','Requi. Dominio Segunda Lengua',0),
+    subject('facultativa2','Materia Facultativa 2',3),
+    subject('facultativa3','Materia Facultativa 3',3),
+    subject('facultativa4','Materia Facultativa 4',3),
+    subject('facultativa5','Materia Facultativa 5',3)
+  ]
+},
 
-{ name: '10° semestre', subjects: [
-  { name: 'Consultorio Jurídico II', credits: 4, done: false },
-  { name: 'Materia Facultativa 6', credits: 3, done: false },
-  { name: 'CLE 4 0,1', credits: 1, done: false },
-  { name: 'CLE 4 0,2', credits: 1, done: false },
-  { name: 'CLE 4 0,3', credits: 1, done: false }
-]}
+{
+  name:'10° semestre',
+  subjects:[
+    // Segunda aparición de Opciones de Grado.
+    // Es la misma materia de 3 créditos de noveno semestre.
+    // Se muestra aquí, pero no vuelve a sumarse al total.
+    subject('opcionesGrado','Opciones de Grado',3,false),
+
+    subject('consultorio2','Consultorio Jurídico 2',4),
+    subject('examenFacultad','Examen de Facultad',0),
+    subject('cle1','Curso de Libre Elección 1',3),
+    subject('cle2','Curso de Libre Elección 2',3),
+    subject('cle3','Curso de Libre Elección 3',3),
+    subject('cle4','Curso de Libre Elección 4',3),
+    subject('facultativa6','Materia Facultativa 6',3)
+  ]
+}
 
 ];
 
-let semesters = JSON.parse(JSON.stringify(baseSemesters));
+let semesters =
+  JSON.parse(localStorage.getItem(STORAGE_KEY)) ||
+  JSON.parse(JSON.stringify(baseSemesters));
+
 let dragData = null;
 
 function save(){
-  localStorage.setItem('malla', JSON.stringify(semesters));
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(semesters));
 }
 
 function resetProgress(){
-  semesters.forEach(sem=>sem.subjects.forEach(sub=>sub.done=false));
+  semesters.forEach(sem=>{
+    sem.subjects.forEach(sub=>sub.done=false);
+  });
+
   save();
   render();
 }
 
 function formatAll(){
-  semesters = JSON.parse(JSON.stringify(baseSemesters));
+  semesters=JSON.parse(JSON.stringify(baseSemesters));
   save();
   render();
 }
 
 function render(){
-  const grid = document.getElementById('grid');
+
+  const grid=document.getElementById('grid');
   grid.innerHTML='';
+
   let approvedTotal=0;
+  const approvedKeys=new Set();
+
+  // Calcular créditos aprobados sin duplicar Opciones de Grado
+  semesters.forEach(sem=>{
+    sem.subjects.forEach(sub=>{
+      if(sub.done && !approvedKeys.has(sub.key)){
+        approvedKeys.add(sub.key);
+        approvedTotal+=sub.credits;
+      }
+    });
+  });
 
   semesters.forEach((sem,si)=>{
+
     const card=document.createElement('div');
-    card.className='card'+(sem.name.startsWith('10')?' sem-10':'');
 
-    const approved=sem.subjects.filter(s=>s.done)
+    card.className='card'+
+      (sem.name.startsWith('10')?' sem-10':'');
+
+    // El segundo registro de Opciones de Grado
+    // no se suma nuevamente al subtotal del semestre.
+    const countedSubjects=sem.subjects.filter(
+      s=>s.countInSemester!==false
+    );
+
+    const approved=countedSubjects
+      .filter(s=>s.done)
       .reduce((a,b)=>a+b.credits,0);
 
-    const total=sem.subjects
+    const total=countedSubjects
       .reduce((a,b)=>a+b.credits,0);
-
-    approvedTotal+=approved;
 
     card.innerHTML=
       `<div class="sem-title">${sem.name}</div>
@@ -265,43 +364,79 @@ function render(){
 
     list.ondragover=e=>{
       e.preventDefault();
+
+      if(!dragData)return;
+
       const after=[...list.children].find(el=>{
         const box=el.getBoundingClientRect();
         return e.clientY<box.top+box.height/2;
       });
+
       if(after) list.insertBefore(dragData.el,after);
       else list.appendChild(dragData.el);
     };
 
-    list.ondrop=()=>{
+    list.ondrop=e=>{
+      e.preventDefault();
+
+      if(!dragData)return;
+
       const moved=semesters[dragData.fromSem]
         .subjects.splice(dragData.fromIdx,1)[0];
 
-      const newIdx=[...list.children].indexOf(dragData.el);
+      const newIdx=[...list.children]
+        .indexOf(dragData.el);
+
       sem.subjects.splice(newIdx,0,moved);
+
+      dragData=null;
 
       save();
       render();
     };
 
     sem.subjects.forEach((sub,ci)=>{
+
       const div=document.createElement('div');
-      div.className='subject'+(sub.done?' checked':'');
+
+      div.className='subject'+
+        (sub.done?' checked':'');
+
       div.textContent=`${sub.name} (${sub.credits})`;
+
       div.draggable=true;
 
       div.onclick=()=>{
-        sub.done=!sub.done;
+
+        const newStatus=!sub.done;
+
+        // Si una materia tiene dos apariciones,
+        // ambas comparten su estado de aprobación.
+        semesters.forEach(s=>{
+          s.subjects.forEach(item=>{
+            if(item.key===sub.key){
+              item.done=newStatus;
+            }
+          });
+        });
+
         save();
         render();
       };
 
       div.ondragstart=()=>{
-        dragData={el:div,fromSem:si,fromIdx:ci};
+        dragData={
+          el:div,
+          fromSem:si,
+          fromIdx:ci
+        };
+
         div.classList.add('dragging');
       };
 
-      div.ondragend=()=>div.classList.remove('dragging');
+      div.ondragend=()=>{
+        div.classList.remove('dragging');
+      };
 
       list.appendChild(div);
     });
@@ -310,7 +445,9 @@ function render(){
     grid.appendChild(card);
   });
 
-  document.getElementById('approvedCredits').textContent=approvedTotal;
+  document.getElementById('approvedCredits')
+    .textContent=approvedTotal;
+
   document.getElementById('progress').style.width=
     (approvedTotal/TOTAL*100)+'%';
 }
