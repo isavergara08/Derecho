@@ -19,14 +19,8 @@ body{
 }
 
 .header{text-align:center;margin-bottom:35px}
-
 h1{font-size:34px;font-weight:600;margin-bottom:6px}
-
-.header p{
-  font-size:18px;
-  margin:6px 0 10px;
-  font-weight:400
-}
+.header p{font-size:18px;margin:6px 0 10px;font-weight:400}
 
 .progress-container{
   width:60%;
@@ -149,16 +143,17 @@ h1{font-size:34px;font-weight:600;margin-bottom:6px}
 
 <script>
 const TOTAL = 180;
-const STORAGE_KEY = 'malla_derecho_v2';
+const STORAGE_KEY = 'malla_derecho_v3';
 
-// Función para crear materias
-function subject(key, name, credits, countInSemester = true){
+// Crear materias
+function subject(key, name, credits, countInSemester = true, displayText = null){
   return {
     key,
     name,
     credits,
     done:false,
-    countInSemester
+    countInSemester,
+    displayText
   };
 }
 
@@ -171,8 +166,8 @@ const baseSemesters = [
     subject('estado','Teoría General del Estado',3),
     subject('introduccion','Introducción al Derecho',4),
     subject('escritura1','Escritura Universitaria 1',2),
-    subject('matematicas','Matemáticas',3),
-    subject('cbu1','CBU',2)
+    subject('contabilidad','Contabilidad Financiera',3),
+    subject('cbu1','CBU 1 CBCO: Colombia país de desigualdades',2)
   ]
 },
 
@@ -184,8 +179,8 @@ const baseSemesters = [
     subject('sociologia','Sociología Jurídica',3),
     subject('historia','Historia Instituciones Jurídicas',3),
     subject('escritura2','Escritura Universitaria 2',2),
-    subject('cbu2','CBU',2),
-    subject('cbu3','CBU',2)
+    subject('cbu2','CBU 2 CBCP: La ciencia del sexo',2),
+    subject('cbu3','CBU 3 CBCA: Mentalidad de crecimiento',2)
   ]
 },
 
@@ -197,7 +192,7 @@ const baseSemesters = [
     subject('obligaciones1','Obligaciones 1',5),
     subject('propiedad','Propiedad y Derechos Reales',3),
     subject('examenCiclo','Examen de Ciclo I',0),
-    subject('cbu4','CBU',2)
+    subject('cbu4','CBU 4 CBCC: Colombia - Espacio, Tiempo, Diferencia',2)
   ]
 },
 
@@ -208,7 +203,7 @@ const baseSemesters = [
     subject('teoria','Teoría Jurídica',5),
     subject('legislacion','Legislación y Pol. Públ.',3),
     subject('internacional','Derecho Internacional',3),
-    subject('cbu5','CBU',2)
+    subject('cbu5','CBU 5: Cantos de Boga',2)
   ]
 },
 
@@ -221,7 +216,7 @@ const baseSemesters = [
     subject('comercial','Derecho Comercial',3),
     subject('publico','Derecho Público Admin.',3),
     subject('penal','Derecho Penal',3),
-    subject('cbu6','CBU',2)
+    subject('cbu6','CBU 6: Quijote, Dilemas Universales',2)
   ]
 },
 
@@ -244,7 +239,7 @@ const baseSemesters = [
     subject('procesoIII','Proc. Ejec. y Declar. (Proce III)',3),
     subject('estatales','Contratos Estatales',3),
     subject('argumentacionPenal','Arg. Procesos Penales',3),
-    subject('cbu7','CBU',2)
+    subject('cbu7','CBU 7: Teatro, juventud y religión',2)
   ]
 },
 
@@ -276,14 +271,21 @@ const baseSemesters = [
 {
   name:'10° semestre',
   subjects:[
-    // Segunda aparición de Opciones de Grado.
-    // Es la misma materia de 3 créditos de noveno semestre.
-    // Se muestra aquí, pero no vuelve a sumarse al total.
+    // Opciones de Grado también aparece en décimo.
+    // Se muestra con 3 créditos, pero se contabiliza una sola vez.
     subject('opcionesGrado','Opciones de Grado',3,false),
 
     subject('consultorio2','Consultorio Jurídico 2',4),
     subject('examenFacultad','Examen de Facultad',0),
-    subject('cle1','Curso de Libre Elección 1',3),
+
+    subject(
+      'cle1',
+      'Curso de Libre Elección 1',
+      3,
+      true,
+      'Curso de Libre Elección 1 (3): Lengua de Señas'
+    ),
+
     subject('cle2','Curso de Libre Elección 2',3),
     subject('cle3','Curso de Libre Elección 3',3),
     subject('cle4','Curso de Libre Elección 4',3),
@@ -326,7 +328,7 @@ function render(){
   let approvedTotal=0;
   const approvedKeys=new Set();
 
-  // Calcular créditos aprobados sin duplicar Opciones de Grado
+  // Contabilizar cada materia una sola vez.
   semesters.forEach(sem=>{
     sem.subjects.forEach(sub=>{
       if(sub.done && !approvedKeys.has(sub.key)){
@@ -343,8 +345,8 @@ function render(){
     card.className='card'+
       (sem.name.startsWith('10')?' sem-10':'');
 
-    // El segundo registro de Opciones de Grado
-    // no se suma nuevamente al subtotal del semestre.
+    // El subtotal no cuenta la segunda aparición
+    // de Opciones de Grado.
     const countedSubjects=sem.subjects.filter(
       s=>s.countInSemester!==false
     );
@@ -402,7 +404,8 @@ function render(){
       div.className='subject'+
         (sub.done?' checked':'');
 
-      div.textContent=`${sub.name} (${sub.credits})`;
+      div.textContent=
+        sub.displayText || `${sub.name} (${sub.credits})`;
 
       div.draggable=true;
 
@@ -410,8 +413,8 @@ function render(){
 
         const newStatus=!sub.done;
 
-        // Si una materia tiene dos apariciones,
-        // ambas comparten su estado de aprobación.
+        // Las dos apariciones de Opciones de Grado
+        // comparten el estado de aprobación.
         semesters.forEach(s=>{
           s.subjects.forEach(item=>{
             if(item.key===sub.key){
@@ -457,3 +460,4 @@ render();
 
 </body>
 </html>
+
